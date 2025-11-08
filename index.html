@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — Visitors</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Visitors Dashboard</h1>
+    <div class="controls">
+      <label>Secret: <button id="set-secret-btn">Set / Update</button></label>
+      <button id="refresh-btn">Refresh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="range">
+        <label>Start: <input type="date" id="start-date"></label>
+        <label>End: <input type="date" id="end-date"></label>
+        <button id="apply-range">Apply</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="value" id="new-count">—</div>
+          <div class="label">New Visits</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="returning-count">—</div>
+          <div class="label">Returning Visits</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="total-count">—</div>
+          <div class="label">Total Events</div>
+        </div>
+      </div>
+
+      <canvas id="visitors-chart" height="140"></canvas>
+
+      <div class="footer">
+        <div id="last-updated">Last updated: —</div>
+        <div id="error-msg" class="error"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
